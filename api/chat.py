@@ -56,7 +56,8 @@ def get_relevant_context(query, top_k=15):
 
 # --- AI API CALL ---
 def call_ai(query, context):
-    if not API_KEY: return False, "LỖI: Thiếu FPT_AI_API_KEY trong cấu hình Vercel."
+    key_hint = (API_KEY[:5] + "...") if API_KEY else "Trống"
+    if not API_KEY: return False, f"LỖI: Thiếu FPT_AI_API_KEY (Hiện tại: {key_hint})"
     
     prompt = f"Bạn là chuyên gia tư vấn thuế HKD. Trả lời thân thiện, trích dẫn luật.\n\n[TÀI LIỆU]:\n{context}\n---\nCâu hỏi: {query}"
     data = {"model": MODEL, "messages": [{"role": "user", "content": prompt}], "temperature": 0.3}
@@ -78,7 +79,8 @@ def call_ai(query, context):
         result = json.loads(response.read().decode('utf-8'))
         return True, result['choices'][0]['message']['content']
     except Exception as e: 
-        return False, f"LỖI KẾT NỐI FPT AI: {str(e)}"
+        key_hint = (API_KEY[:5] + "...") if API_KEY else "Trống"
+        return False, f"LỖI KẾT NỐI FPT AI: {str(e)} (Key: {key_hint})"
 
 # --- ROUTES ---
 @app.route('/', defaults={'path': ''}, methods=['GET', 'POST', 'OPTIONS'])
