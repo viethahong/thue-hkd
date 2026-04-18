@@ -92,7 +92,10 @@ def catch_all(path):
         success, response_text = call_ai(user_query, context)
         return jsonify({"success": success, "response": response_text}), 200 if success else 500
     except Exception as e:
-        return jsonify({"success": False, "response": f"Lỗi Server: {str(e)}"}), 500
+        import traceback
+        print("❌ LỖI SERVER CHI TIẾT:")
+        print(traceback.format_exc())
+        return jsonify({"success": False, "response": str(e)}), 500
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8082)
