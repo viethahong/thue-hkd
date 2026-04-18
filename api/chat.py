@@ -29,14 +29,21 @@ MODEL = ENV.get('SYSTEM_AI_MODEL', 'Llama-3.3-70B-Instruct')
 
 # --- LOAD KNOWLEDGE ---
 def load_knowledge():
-    # Load knowledge file from root directory
-    k_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "brain_knowledge.json")
+    # Load knowledge file from the same directory as this script
+    k_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "brain_knowledge.json")
     if os.path.exists(k_path):
         with open(k_path, 'r', encoding='utf-8') as f:
             return json.load(f)
     return []
 
 KNOWLEDGE_BASE = load_knowledge()
+
+# --- ROUTES ---
+@app.route('/api/chat', methods=['GET'])
+@app.route('/chat', methods=['GET'])
+@app.route('/', methods=['GET'])
+def status():
+    return "Hệ thống AI đã sẵn sàng! (Vui lòng dùng POST để gửi câu hỏi)", 200
 
 # --- RAG ENGINE ---
 def get_relevant_context(query, top_k=15):
