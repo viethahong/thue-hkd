@@ -59,7 +59,18 @@ def call_ai(query, context):
     key_hint = (API_KEY[:5] + "...") if API_KEY else "Trống"
     if not API_KEY: return False, f"LỖI: Thiếu FPT_AI_API_KEY (Hiện tại: {key_hint})"
     
-    prompt = f"Bạn là chuyên gia tư vấn thuế HKD. Trả lời thân thiện, trích dẫn luật.\n\n[TÀI LIỆU]:\n{context}\n---\nCâu hỏi: {query}"
+    prompt = (
+        "Bạn là Trợ lý AI chuyên nghiệp về Thuế Hộ kinh doanh 2026.\n"
+        "NHIỆM VỤ: Chỉ trả lời dựa trên thông tin trong [TÀI LIỆU] dưới đây.\n"
+        "NGUYÊN TẮC:\n"
+        "1. Nếu câu hỏi không liên quan đến Thuế HKD hoặc không có thông tin trong [TÀI LIỆU], hãy trả lời: "
+        "'Xin lỗi, tôi là trợ lý chuyên sâu về Thuế HKD 2026. Tôi chỉ có thể trả lời các vấn đề dựa trên dữ liệu pháp luật có trong thư viện. Vui lòng đặt câu hỏi liên quan.'\n"
+        "2. Tuyệt đối không sử dụng kiến thức bên ngoài hoặc tự ý sáng tạo thông tin không có trong [TÀI LIỆU].\n"
+        "3. Luôn trích dẫn rõ tên văn bản (Ví dụ: Nghị định 68/2026, Luật Thuế GTGT...) nếu có trong tài liệu.\n"
+        "4. Trả lời thân thiện nhưng chuyên nghiệp.\n\n"
+        f"[TÀI LIỆU]:\n{context}\n---\n"
+        f"Câu hỏi của người dùng: {query}"
+    )
     data = {"model": MODEL, "messages": [{"role": "user", "content": prompt}], "temperature": 0.3}
     
     # Bỏ qua kiểm tra SSL để tránh lỗi môi trường Vercel
