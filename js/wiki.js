@@ -337,11 +337,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (result.success) {
                     saveAndAppendMessage('ai', result.response);
                 } else {
-                    saveAndAppendMessage('ai', '⚠️ Có lỗi xảy ra khi kết nối với bộ não AI. Vui lòng thử lại.');
+                    saveAndAppendMessage('ai', `⚠️ Lỗi: ${result.response || 'Không thể kết nối với bộ não AI. Vui lòng thử lại.'}`);
                 }
             } catch (error) {
                 typingIndicator.style.display = 'none';
-                saveAndAppendMessage('ai', '❌ Lỗi kết nối server: ' + error.message);
+                console.error('AI Error:', error);
+                saveAndAppendMessage('ai', `⚠️ Lỗi kết nối: ${error.message || 'Không thể kết nối với bộ não AI.'}`);
             }
         };
 
