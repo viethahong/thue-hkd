@@ -46,16 +46,27 @@ document.addEventListener('DOMContentLoaded', () => {
             alert('Vui lòng chọn ngành nghề kinh doanh');
             return;
         }
-        if (isNaN(inputVal) || inputVal < 0) {
-            alert('Vui lòng nhập doanh thu hợp lệ');
+        if (isNaN(inputVal) || inputVal <= 0) {
+            alert('Vui lòng nhập doanh thu lớn hơn 0');
             return;
         }
 
-        const res = calculateTax(catId, annualRevenue, annualExpenses);
-        displayResults(res);
-        
-        // Scroll to results on mobile
-        resultsArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        // Show loading state
+        const originalBtnText = calculateBtn.textContent;
+        calculateBtn.disabled = true;
+        calculateBtn.textContent = '⌛ Đang tính toán...';
+
+        setTimeout(() => {
+            const res = calculateTax(catId, annualRevenue, annualExpenses);
+            displayResults(res);
+            
+            // Restore button
+            calculateBtn.disabled = false;
+            calculateBtn.textContent = originalBtnText;
+
+            // Scroll to results on mobile
+            resultsArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 500); // Small delay for UX feel
     });
 
     // 3. Display Logic
@@ -136,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <strong>${formatVND(res.pit_method_b)}</strong>
                         </div>
                         <p style="margin-top: 8px; font-weight: 600; color: #059669;">
-                            💡 Chúng tôi gợi ý bạn dùng <strong>Cách ${res.suggested_method === 'a' ? '1' : '2'}</strong> để tiết kiệm ${formatVND(Math.abs(res.pit_method_a - res.pit_method_b))}.
+                            💡 Chúng tôi gợi ý bạn dùng <strong>Cách ${res.suggested_method === 'a' ? '1' : '2'}</strong> để tiết kiệm ${formatVND(Math.abs(res.pit_method_a - res.pit_method_b))} (Giảm ~${Math.round(Math.abs(res.pit_method_a - res.pit_method_b) / Math.max(res.pit_method_a, 1) * 100)}%).
                         </p>
                     </div>
                     ` : ''}
@@ -145,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div style="background-color: #fffbeb; border: 1px solid #fef3c7; padding: 16px; border-radius: 8px; margin-top: 15px;">
                         <label style="font-size: 0.75rem; color: #92400e; font-weight: 700; text-transform: uppercase;">Lưu ý về hạn nộp & Báo cáo</label>
                         <p style="font-size: 0.95rem; color: #92400e; margin-top: 4px;">${res.deadlines}</p>
-                        <button onclick="downloadCalendar('${res.deadlines}')" style="margin-top: 10px; background: #92400e; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 0.8rem; cursor: pointer;">📅 Nhắc lịch nộp thuế (Add to Calendar)</button>
+                        <button onclick="downloadCalendar('${res.deadlines}', '${res.reportingCycle}')" style="margin-top: 10px; background: #92400e; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 0.8rem; cursor: pointer;">📅 Nhắc lịch nộp thuế (Add to Calendar)</button>
                     </div>
 
                     <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 15px;">
@@ -160,7 +171,15 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Global Calendar Exporter
-window.downloadCalendar = (details) => {
+window.downloadCalendar = (details, cycle) => {
+    // Basic logic to determine date based on cycle
+    let eventDate = '20260731'; // Default for Group 1/Quý 2
+    if (cycle === 'Tháng') {
+        eventDate = '20260220'; // Example for Group 4
+    } else if (cycle === 'Quý') {
+        eventDate = '20260430'; // Example for Quý 1
+    }
+
     const calendarContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
@@ -168,8 +187,8 @@ window.downloadCalendar = (details) => {
         'BEGIN:VEVENT',
         'SUMMARY:Lịch nhắc nộp báo cáo Thuế HKD 2026',
         'DESCRIPTION:' + details.replace(/,/g, '\\,'),
-        'DTSTART:20260731T090000',
-        'DTEND:20260731T100000',
+        'DTSTART:' + eventDate + 'T090000',
+        'DTEND:' + eventDate + 'T100000',
         'RRULE:FREQ=YEARLY;COUNT=1',
         'END:VEVENT',
         'END:VCALENDAR'

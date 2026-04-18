@@ -1,36 +1,122 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thuế HKD 2026 - Tự tính thuế & Hiểu chính sách đơn giản</title>
-    <meta name="description" content="Công cụ tính thuế tự động cho hộ kinh doanh theo chính sách mới 2026. Đơn giản, chính xác, do đồng nghiệp chia sẻ.">
+    <meta name="description"
+        content="Công cụ tính thuế tự động cho hộ kinh doanh theo chính sách mới 2026. Đơn giản, chính xác, do đồng nghiệp chia sẻ.">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Thuế HKD 2026 - Tự tính thuế đơn giản">
+    <meta property="og:description" content="Công cụ tính thuế tự động cho hộ kinh doanh & cá nhân kinh doanh.">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts & Favicon -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">🏛️ Thuế HKD</a>
+            <div class="nav-links">
+                <a href="index.html#calculator">Máy tính thuế</a>
+                <a href="wiki.html">Thư viện</a>
+                <a href="index.html#faq">Hỏi đáp</a>
+                <a href="index.html#guide">Hướng dẫn</a>
+            </div>
+        </div>
+    </nav>
 
     <div class="container">
         <!-- Header -->
         <header style="text-align: center;">
             <span class="badge">Dành riêng cho Hộ kinh doanh & Cá nhân kinh doanh</span>
-            <h1 style="margin-top: 10px;">Hiểu Thuế HKD 2026 Thật Dễ</h1>
-            <nav class="main-nav" style="justify-content: center; margin: 15px 0;">
-                <a href="#calculator" class="nav-link">Máy tính thuế</a>
-                <a href="wiki.html" class="nav-link" style="color: var(--primary); font-weight: 700;">🏛️ Thư viện Pháp luật</a>
-                <a href="#faq" class="nav-link">Hỏi đáp</a>
-            </nav>
-            <p>Chào bạn, tôi cũng là một hộ kinh doanh. Tôi làm trang này để giúp anh em mình "mù tịt" về thuế có thể nắm bắt nhanh các thay đổi lớn từ năm 2026.</p>
+            <h1 style="margin-top: 10px;">Tìm Hiểu Thuế Hộ Kinh Doanh 2026</h1>
+            <p>Chào bạn, xuất phát từ việc bản thân cũng là 1 hộ kinh doanh. Tôi làm trang này để giúp mọi người có thể
+                nắm bắt nhanh các thay đổi lớn từ năm 2026.</p>
         </header>
 
         <!-- Hot News Banner -->
         <div class="news-banner">
             <span class="label">Tin Nóng 17/04</span>
-            <p><strong>Công văn hỏa tốc 2470/CT-CS:</strong> HKD doanh thu dưới 500 triệu/năm đang dùng HĐĐT <strong>ĐƯỢC TIẾP TỤC DÙNG</strong>, không bị dừng hay xử phạt. <a href="#">Xem chi tiết</a></p>
+            <p><strong>Công văn hỏa tốc 2470/CT-CS:</strong> HKD doanh thu dưới 500 triệu/năm đang dùng HĐĐT
+                <strong>ĐƯỢC TIẾP TỤC DÙNG</strong>, không bị dừng hay xử phạt. <a href="wiki.html?search=2470">Xem chi
+                    tiết</a>
+            </p>
         </div>
+
+        <div style="text-align: center; margin-top: 60px;">
+            <h2 style="font-size: 1.75rem; margin-bottom: 8px;">Trang này phù hợp cho ai?</h2>
+            <p style="color: var(--text-muted);">Được thiết kế để hỗ trợ đa dạng các mô hình kinh doanh nhỏ lẻ</p>
+        </div>
+        <!-- Quick Links -->
+        <div class="flow-grid">
+            <div class="flow-card" onclick="document.getElementById('calculator').scrollIntoView({behavior: 'smooth'})">
+                <span class="icon">🏪</span>
+                <h3>Bán hàng Offline</h3>
+                <p>Cửa hàng, tạp hóa, quán ăn...</p>
+            </div>
+            <div class="flow-card" onclick="document.getElementById('calculator').scrollIntoView({behavior: 'smooth'})">
+                <span class="icon">📱</span>
+                <h3>Bán Online/TMĐT</h3>
+                <p>Shopee, TikTok, Facebook...</p>
+            </div>
+            <div class="flow-card">
+                <span class="icon">🆕</span>
+                <h3>Mới mở cửa hàng</h3>
+                <p>Thủ tục từ A - Z (Đang triển khai)</p>
+            </div>
+            <div class="flow-card">
+                <span class="icon">📄</span>
+                <h3>Hóa đơn điện tử</h3>
+                <p>Khi nào cần dùng? (Đang triển khai)</p>
+            </div>
+        </div>
+        <!-- How to use Section -->
+        <section id="guide" class="info-section"
+            style="background: white; padding: 40px; border-radius: 20px; border: 1px solid var(--border);">
+            <h2 style="text-align: center; margin-bottom: 32px;">📖 Hướng Dẫn Sử Dụng</h2>
+            <div class="guide-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px;">
+                <div class="guide-step">
+                    <div
+                        style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 16px;">
+                        1</div>
+                    <h4 style="margin-bottom: 10px;">Tra cứu Ngành nghề</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Chọn đúng ngành nghề kinh doanh trong Máy
+                        tính thuế để có thuế suất chính xác (Ví dụ: Bán lẻ là 1.5% tổng cộng).</p>
+                </div>
+                <div class="guide-step">
+                    <div
+                        style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 16px;">
+                        2</div>
+                    <h4 style="margin-bottom: 10px;">Nhập Doanh thu</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Bạn có thể nhập doanh thu ước tính theo
+                        tháng hoặc cả năm. Hệ thống sẽ tự động tính toán mức thuế tương ứng.</p>
+                </div>
+                <div class="guide-step">
+                    <div
+                        style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 16px;">
+                        3</div>
+                    <h4 style="margin-bottom: 10px;">Đọc Thư viện Luật</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);">Nếu có thắc mắc về văn bản gốc, hãy vào Thư
+                        viện. Bạn có thể chat với Trợ lý AI để giải đáp nhanh các điều luật khó hiểu.</p>
+                </div>
+            </div>
+        </section>
 
         <!-- 4 groups Infographic (Phase 2) -->
         <section class="info-section">
-            <h2 style="text-align: center; margin-bottom: 24px;">4 Nhóm Hộ Kinh Doanh Năm 2026</h2>
+            <h2 style="text-align: center; margin-bottom: 24px;">4 Nhóm Hộ Kinh Doanh Cần Lưu Ý Năm 2026</h2>
             <div class="groups-grid">
                 <div class="group-item" style="border-top-color: var(--success)">
                     <div class="group-name">Nhóm 1</div>
@@ -59,29 +145,7 @@
             </div>
         </section>
 
-        <!-- Quick Links -->
-        <div class="flow-grid">
-            <div class="flow-card" onclick="document.getElementById('calculator').scrollIntoView({behavior: 'smooth'})">
-                <span class="icon">🏪</span>
-                <h3>Bán hàng Offline</h3>
-                <p>Cửa hàng, tạp hóa, quán ăn...</p>
-            </div>
-            <div class="flow-card" onclick="document.getElementById('calculator').scrollIntoView({behavior: 'smooth'})">
-                <span class="icon">📱</span>
-                <h3>Bán Online/TMĐT</h3>
-                <p>Shopee, TikTok, Facebook...</p>
-            </div>
-            <div class="flow-card">
-                <span class="icon">🆕</span>
-                <h3>Mới mở cửa hàng</h3>
-                <p>Thủ tục từ A - Z (Sắp có)</p>
-            </div>
-            <div class="flow-card">
-                <span class="icon">📄</span>
-                <h3>Hóa đơn điện tử</h3>
-                <p>Khi nào cần dùng? (Sắp có)</p>
-            </div>
-        </div>
+
 
         <!-- Calculator Section -->
         <div id="calculator" class="calculator-wrap">
@@ -101,23 +165,28 @@
             <div class="input-group">
                 <label for="income-type">Bạn muốn nhập doanh thu theo:</label>
                 <div style="display: flex; gap: 16px; margin-bottom: 8px;">
-                    <label style="font-weight: 400;"><input type="radio" name="revenue-type" value="monthly" checked> Mỗi tháng</label>
-                    <label style="font-weight: 400;"><input type="radio" name="revenue-type" value="yearly"> Cả năm</label>
+                    <label style="font-weight: 400;"><input type="radio" name="revenue-type" value="monthly" checked>
+                        Mỗi tháng</label>
+                    <label style="font-weight: 400;"><input type="radio" name="revenue-type" value="yearly"> Cả
+                        năm</label>
                 </div>
                 <input type="number" id="revenue" class="input-field" placeholder="Ví dụ: 50000000" min="0">
-                <small id="revenue-hint" style="color: var(--text-muted); display: block; margin-top: 4px;">Ước tính cả năm: <strong id="yearly-preview">0 ₫</strong></small>
+                <small id="revenue-hint" style="color: var(--text-muted); display: block; margin-top: 4px;">Ước tính cả
+                    năm: <strong id="yearly-preview">0 ₫</strong></small>
             </div>
 
             <div class="input-group" id="expense-group-toggle">
                 <label style="font-weight: 500; cursor: pointer;">
-                    <input type="checkbox" id="has-expenses"> Tôi có đầy l đủ hóa đơn, chứng từ chi phí (Để so sánh 2 cách tính thuế)
+                    <input type="checkbox" id="has-expenses"> Tôi có đầy đủ hóa đơn, chứng từ chi phí (Để so sánh 2 cách
+                    tính thuế)
                 </label>
             </div>
 
             <div class="input-group" id="expense-input-wrap" style="display: none;">
                 <label for="expenses">Chi phí ước tính / năm (VNĐ)</label>
                 <input type="number" id="expenses" class="input-field" placeholder="Ví dụ: 400000000" min="0">
-                <small style="color: var(--text-muted); display: block; margin-top: 4px;">Gồm: Tiền hàng, tiền thuê mặt bằng, điện nước, lương nhân viên...</small>
+                <small style="color: var(--text-muted); display: block; margin-top: 4px;">Gồm: Tiền hàng, tiền thuê mặt
+                    bằng, điện nước, lương nhân viên...</small>
             </div>
 
             <button id="btn-calculate" class="btn-primary">Tính Thuế Ngay</button>
@@ -128,34 +197,77 @@
             </div>
         </div>
 
+
+
         <!-- Q&A Section -->
         <section id="faq" class="info-section">
             <h2 style="text-align: center; margin-bottom: 32px;">Giải Đáp Nhanh Cho Anh Em</h2>
             <div class="faq-grid">
                 <div class="faq-item">
                     <h4>🏪 Tôi bán online trên Shopee/TikTok đã bị trừ thuế rồi?</h4>
-                    <p>Đúng, sàn sẽ khấu trừ của bạn 1% VAT và 0.5% TNCN. Tuy nhiên, nếu tổng doanh thu năm của bạn > 500tr, bạn vẫn phải nộp tờ khai tổng hợp. Nếu bạn đăng chính xác, số thuế đã khấu trừ sẽ được trừ vào số thuế phải nộp.</p>
+                    <p>Đúng, sàn sẽ khấu trừ của bạn 1% VAT và 0.5% TNCN. Tuy nhiên, nếu tổng doanh thu năm của bạn >
+                        500tr, bạn vẫn phải nộp tờ khai tổng hợp. Nếu bạn đăng chính xác, số thuế đã khấu trừ sẽ được
+                        trừ vào số thuế phải nộp.</p>
                 </div>
                 <div class="faq-item">
                     <h4>📄 Khi nào tôi bắt buộc phải dùng Hóa đơn điện tử?</h4>
-                    <p>Khi doanh thu doanh thu tính thuế GTGT của bạn đạt từ 1 tỷ đồng/năm trở lên (theo Nghị định 70/2025). Nếu dưới 1 tỷ, bạn có thể tự nguyện dùng hoặc nộp thông báo doanh thu mà không cần hóa đơn.</p>
+                    <p>Khi doanh thu doanh thu tính thuế GTGT của bạn đạt từ 1 tỷ đồng/năm trở lên (theo Nghị định
+                        70/2025). Nếu dưới 1 tỷ, bạn có thể tự nguyện dùng hoặc nộp thông báo doanh thu mà không cần hóa
+                        đơn.</p>
                 </div>
                 <div class="faq-item">
                     <h4>💰 Cách 1 và Cách 2 cái nào lợi hơn?</h4>
-                    <p>Cách 1 (% trên doanh thu) cực kỳ đơn giản, không cần sổ sách. Cách 2 (% trên lợi nhuận) thường lợi hơn khi bạn có chi phí cao (ví dụ: buôn bán lãi mỏng). Máy tính ở trên sẽ giúp bạn so sánh chính xác.</p>
+                    <p>Cách 1 (% trên doanh thu) cực kỳ đơn giản, không cần sổ sách. Cách 2 (% trên lợi nhuận) thường
+                        lợi hơn khi bạn có chi phí cao (ví dụ: buôn bán lãi mỏng). Máy tính ở trên sẽ giúp bạn so sánh
+                        chính xác.</p>
+                </div>
                 <div class="faq-item">
                     <h4>app eTax Mobile là gì?</h4>
-                    <p>Đây là ứng dụng chính thức của Tổng cục Thuế. Toàn bộ việc nộp thuế, tra cứu MST, xem thông báo nộp thuế 2026 sẽ thực hiện tại đây. Bạn nên tải và đăng ký ngay bằng số định danh cá nhân.</p>
+                    <p>Đây là ứng dụng chính thức của Tổng cục Thuế. Toàn bộ việc nộp thuế, tra cứu MST, xem thông báo
+                        nộp thuế 2026 sẽ thực hiện tại đây. Bạn nên tải và đăng ký ngay bằng số định danh cá nhân.</p>
                 </div>
+                <div class="faq-item">
+                    <h4>🍲 Quán ăn nhỏ doanh thu < 500tr/năm có cần hóa đơn không?</h4>
+                    <p>Không. Nếu doanh thu dưới 1 tỷ, bạn không bắt buộc dùng Hóa đơn điện tử. Hơn nữa doanh thu dưới 500tr thuộc diện miễn thuế, bạn chỉ cần nộp thông báo doanh thu 1 lần/năm. Nếu khách hàng cần, bạn có thể xin cơ quan thuế cấp hóa đơn lẻ.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>📈 Doanh thu trên 3 tỷ/năm có gì khác biệt?</h4>
+                    <p>Nếu doanh thu trên 3 tỷ, bạn bắt buộc phải nộp thuế theo phương pháp kê khai (tính % trên lợi nhuận). Bạn phải lưu trữ đầy đủ hóa đơn, chứng từ đầu vào (nhập hàng, chi phí) thay vì tính khoán % trên doanh thu như trước đây.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>📝 Làm sao để đăng ký tài khoản eTax Mobile?</h4>
+                    <p>Rất đơn giản! Bạn tải app eTax Mobile trên điện thoại, sau đó đăng nhập bằng tài khoản định danh điện tử VNeID mức độ 2 hoặc xác thực thông qua tài khoản ngân hàng mà không cần ra trực tiếp cơ quan thuế.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>🏭 Thuế cho kinh doanh nhà trọ, cho thuê mặt bằng thì sao?</h4>
+                    <p>Ngành cho thuê tài sản chịu mức thuế khá cao: 5% VAT và 5% TNCN. Tuy nhiên, nếu tổng doanh thu từ việc cho thuê dưới 500 triệu/năm thì bạn vẫn được miễn hoàn toàn hai loại thuế này theo luật mới.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>🏪 Tôi mở nhiều cửa hàng, chi nhánh thì tính thuế như thế nào?</h4>
+                    <p>Bạn phải cộng gộp tổng doanh thu của tất cả các địa điểm kinh doanh mang tên cùng một cá nhân hoặc đại diện hộ kinh doanh. Nếu tổng các nơi này vượt 500 triệu/năm thì bạn phải nộp thuế theo quy định.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>📈 Đang thuộc diện miễn thuế (<500tr) nhưng lỡ tháng này đột biến bán được nhiều thì sao?</h4>
+                    <p>Ngưỡng 500 triệu là tính theo cả năm. Nếu chỉ 1 tháng vượt nhưng bạn dự kiến tổng cả năm vẫn dưới 500tr thì bạn không phải nộp. Tuy nhiên, nếu bạn xác định chắc chắn cả năm sẽ vượt, bạn cần thực hiện kê khai thuế.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>⏳ Bị phạt thế nào nếu nộp chậm tiền thuế hoặc tờ khai?</h4>
+                    <p>Bạn sẽ bị tính tiền lãi chậm nộp là 0.03%/ngày tính trên số tiền thuế chậm nộp. Ngoài ra, nếu bạn chậm nộp hồ sơ kê khai (quá deadline), bạn còn bị phạt vi phạm hành chính tùy theo số ngày quá hạn.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>🛑 Hộ kinh doanh có được xuất Hóa đơn đỏ (VAT khấu trừ) không?</h4>
+                    <p>Không. Hộ kinh doanh nộp thuế theo phương pháp trực tiếp, do đó chỉ được cấp và sử dụng Hóa đơn bán hàng thông thường, không được phép phát hành Hóa đơn Giá trị gia tăng (hóa đơn đỏ).</p>
                 </div>
             </div>
         </section>
 
         <!-- Footer -->
         <div class="footer-note">
-            <p>Xây dựng bởi một HKD cho cộng đồng HKD Việt Nam. Version 1.0 (Phase 1)</p>
+            <p>Thực hiện bởi 1 Hộ kinh doanh trên tinh thần chia sẻ. Phiên bản thử nghiệm.</p>
             <div class="disclaimer">
-                <strong>LƯU Ý QUAN TRỌNG:</strong> Đây là công cụ tính toán mô phỏng dựa trên các văn bản pháp luật hiện hành (NĐ 68/2026, Luật Thuế 2025). Kết quả chỉ mang tính chất tham khảo. Bạn nên liên hệ trực tiếp với Chi cục thuế địa phương để được hướng dẫn chính thức cho trường hợp cụ thể của mình.
+                <strong>LƯU Ý QUAN TRỌNG:</strong> Đây là công cụ tính toán mô phỏng dựa trên các văn bản pháp luật hiện
+                hành (NĐ 68/2026, Luật Thuế 2025). Kết quả chỉ mang tính chất tham khảo. Bạn nên liên hệ trực tiếp với
+                Chi cục thuế địa phương để được hướng dẫn chính thức cho trường hợp cụ thể của mình.
             </div>
         </div>
     </div>
@@ -165,4 +277,5 @@
     <script src="js/calculator.js"></script>
     <script src="js/app.js"></script>
 </body>
+
 </html>

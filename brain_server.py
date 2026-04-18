@@ -8,7 +8,7 @@ import urllib.error
 
 # Load environment variables from .env
 def load_env():
-    env = {}
+    env = dict(os.environ) # Start with system env (for Render/Railway)
     if os.path.exists('.env'):
         with open('.env', 'r') as f:
             for line in f:
@@ -18,8 +18,8 @@ def load_env():
     return env
 
 ENV = load_env()
-PORT = int(ENV.get('PORT', 8000))
-API_KEY = ENV.get('FPT_AI_API_KEY')
+PORT = int(ENV.get('PORT', 8082))
+API_KEY = ENV.get('FPT_AI_API_KEY') or ENV.get('GEMINI_API_KEY')
 BASE_URL = ENV.get('FPT_BASE_URL', 'https://mkp-api.fptcloud.com/v1')
 MODEL = ENV.get('SYSTEM_AI_MODEL', 'Llama-3.3-70B-Instruct')
 
@@ -46,16 +46,26 @@ def get_relevant_context(query, top_k=15):
     
     # Simple keyword scoring
     keywords = re.findall(r'\w+', query.lower())
-    stop_words = {'là', 'của', 'với', 'cho', 'trong', 'được', 'và', 'cái', 'này', 'mình', 'giúp', 'cho'}
+    stop_words = {'là', 'của', 'với', 'cho', 'trong', 'được', 'và', 'cái', 'này', 'mình', 'giúp'}
     query_keywords = [w for w in keywords if w not in stop_words and len(w) > 1]
 
     for chunk in KNOWLEDGE_BASE:
         content = chunk.get('content', '')
+        metadata = chunk.get('metadata', '').lower()
         score = 0
         content_lower = content.lower()
+        
+        # Calculate TF (Term Frequency) and boost if keyword in metadata
+        words_count = max(len(content_lower.split()), 1)
+        
         for kw in query_keywords:
             if kw in content_lower:
-                score += content_lower.count(kw)
+                # Basic TF normalization to avoid bias towards long chunks
+                tf = content_lower.count(kw) / words_count
+                score += tf * 10  # Scale up score
+                
+            if kw in metadata:
+                score += 5  # Strong boost for metadata match
         
         if score > 0:
             scored_chunks.append((score, chunk))
@@ -112,7 +122,13 @@ QUY TẮC PHẢI TUÂN THỦ:
 class BrainHandler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
         super().end_headers()
+
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.end_headers()
 
     def do_POST(self):
         try:

@@ -8,18 +8,66 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentSelectedId = null;
 
+    // Handle URL search parameters on load
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchQuery = urlParams.get('search');
+    if (searchQuery) {
+        setTimeout(() => {
+            searchInput.value = searchQuery;
+            searchInput.dispatchEvent(new Event('input'));
+        }, 100);
+    }
+
     // Render Sidebar Topics
     function renderSidebar(filteredData = WIKI_DATA) {
-        topicList.innerHTML = filteredData.map(topic => `
-            <li class="topic-item ${topic.id === currentSelectedId ? 'active' : ''}" data-id="${topic.id}">
-                <span>${topic.icon}</span>
-                ${topic.title}
-            </li>
-        `).join('');
-
         if (filteredData.length === 0) {
             topicList.innerHTML = '<li style="padding: 12px; color: var(--text-muted); font-size: 0.9rem;">Không tìm thấy kết quả...</li>';
+            return;
         }
+
+        // Determine which category should be open based on selection
+        const selectedTopic = currentSelectedId ? WIKI_DATA.find(t => t.id === currentSelectedId) : null;
+        const activeCategory = selectedTopic ? selectedTopic.category : 'general';
+
+        const categories = {
+            'general': { title: '📌 Thông tin tổng hợp', items: [], isOpen: activeCategory === 'general' },
+            'reference': { title: '📚 Tài liệu tham khảo', items: [], isOpen: activeCategory === 'reference' },
+            'law': { title: '⚖️ Văn bản pháp lý', items: [], isOpen: activeCategory === 'law' },
+            'ai': { title: null, items: [], isSpecial: true }
+        };
+
+        filteredData.forEach(topic => {
+            const cat = topic.category || 'general';
+            if (categories[cat]) {
+                categories[cat].items.push(topic);
+            }
+        });
+
+        let html = '';
+        for (const [key, cat] of Object.entries(categories)) {
+            if (cat.items.length > 0) {
+                if (cat.title) {
+                    html += `<div class="sidebar-title ${cat.isOpen ? 'open' : ''}" onclick="toggleAccordion(this)">
+                                <span>${cat.title}</span>
+                                <span class="chevron">▼</span>
+                             </div>`;
+                    html += `<div class="accordion-content ${cat.isOpen ? 'open' : ''}">`;
+                }
+                
+                html += cat.items.map(topic => `
+                    <li class="topic-item ${topic.id === currentSelectedId ? 'active' : ''}" data-id="${topic.id}">
+                        <span style="min-width: 20px;">${topic.icon}</span>
+                        <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${topic.title}">${topic.title}</span>
+                    </li>
+                `).join('');
+
+                if (cat.title) {
+                    html += `</div>`;
+                }
+            }
+        }
+
+        topicList.innerHTML = html;
 
         // Event Listeners for topics
         document.querySelectorAll('.topic-item').forEach(item => {
@@ -29,6 +77,12 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // Helper for manual toggle (prevents re-render if just opening)
+    window.toggleAccordion = (el) => {
+        el.classList.toggle('open');
+        el.nextElementSibling.classList.toggle('open');
+    };
 
     // Select and Scroll to Topic
     window.selectTopic = (id) => {
@@ -77,9 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 <div class="chat-container">
                     <div class="chat-messages" id="chatMessages">
-                        <div class="message ai">
-                            Chào bạn! Tôi là trợ lý AI chuyên về Luật Thuế HKD 2026. Bạn muốn tôi giải đáp vấn đề gì về chính sách thuế, hóa đơn hay các ưu đãi năm 2026?
-                        </div>
+                        <!-- Messages loaded by JS -->
                     </div>
                     <div id="typingIndicator" class="typing-indicator" style="padding-left: 24px;">AI đang đọc luật và suy nghĩ... 🧠</div>
                     <div class="chat-input-area">
@@ -87,9 +139,17 @@ document.addEventListener('DOMContentLoaded', () => {
                         <button id="btnSendChat" class="btn-send">Gửi</button>
                     </div>
                 </div>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px; text-align: center;">
-                    💡 Lưu ý: Trợ lý AI ưu tiên trả lời dựa trên kho văn bản luật trong thư viện.
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px; text-align: center; line-height: 1.6; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    💡 Lưu ý: Trợ lý AI ưu tiên trả lời dựa trên kho văn bản luật trong thư viện. Tuy nhiên, nội dung trả lời có thể có sai sót. Kết quả chỉ mang tính chất tham khảo. Bạn nên liên hệ trực tiếp với Chi cục thuế địa phương để được hướng dẫn chính thức cho trường hợp cụ thể của mình.
                 </p>
+                <div class="suggested-questions" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px;">
+                    <button class="suggest-btn" onclick="setChatInput('Tôi bán Shopee doanh thu 80tr/tháng thì nộp bao nhiêu thuế?')">Shopee 80tr/tháng?</button>
+                    <button class="suggest-btn" onclick="setChatInput('Khi nào bắt buộc dùng Hóa đơn điện tử?')">Bắt buộc HĐĐT?</button>
+                    <button class="suggest-btn" onclick="setChatInput('Ngưỡng miễn thuế 2026 là bao nhiêu?')">Ngưỡng miễn thuế?</button>
+                    <button class="suggest-btn" onclick="setChatInput('Tôi có 2 cửa hàng, mỗi cái bán 300tr/năm thì nộp thuế không?')">2 cửa hàng 300tr?</button>
+                    <button class="suggest-btn" onclick="setChatInput('Công văn hỏa tốc 2470 nói gì về hóa đơn điện tử?')">Công văn 2470?</button>
+                    <button class="suggest-btn" onclick="setChatInput('Phạt bao nhiêu nếu nộp chậm tiền thuế?')">Phạt nộp chậm?</button>
+                </div>
             `;
             
             wikiMainContent.innerHTML = contentHtml;
@@ -97,38 +157,49 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        contentHtml += `
-            <div class="social-summary">
-                <h3>💬 Tóm lược (Ngôn ngữ đồng nghiệp)</h3>
-                <p>${topic.summary}</p>
-            </div>
-
-            <h3 style="margin-bottom: 20px;">📜 Trích dẫn luật chính xác</h3>
-        `;
-
-        topic.content.forEach(item => {
+        if (topic.category === 'reference' || topic.category === 'law') {
             contentHtml += `
-                <div class="legal-quote">
-                    <p>${item.text}</p>
-                    <small style="display: block; margin-top: 10px; color: var(--primary); font-weight: 600;">— Nguồn: ${item.source}</small>
+                <div class="social-summary">
+                    <h3>📄 Thông tin tài liệu</h3>
+                    <p>${topic.summary}</p>
                 </div>
             `;
-        });
-
-        contentHtml += `
-            <h3 style="margin-top: 40px; margin-bottom: 20px;">📄 Văn bản pháp lý liên quan</h3>
-            <div class="doc-links">
-                ${topic.documents.map(doc => `
-                    <div class="doc-link-card" onclick="openLawDocument('${doc.name}', '${doc.path}')">
-                        <div class="doc-info">
-                            <h4>${doc.name}</h4>
-                            <p>Nhấp để xem toàn văn bản gốc (Đã qua xử lý Viewer)</p>
-                        </div>
-                        <span style="font-size: 20px; color: var(--primary);">👁️</span>
+        } else {
+            contentHtml += `
+                <div class="social-summary">
+                    <h3>💬 Tóm lược (Ngôn ngữ đồng nghiệp)</h3>
+                    <p>${topic.summary}</p>
+                </div>
+    
+                <h3 style="margin-bottom: 20px;">📜 Trích dẫn luật chính xác</h3>
+            `;
+    
+            topic.content.forEach(item => {
+                contentHtml += `
+                    <div class="legal-quote">
+                        <p>${item.text}</p>
+                        <small style="display: block; margin-top: 10px; color: var(--primary); font-weight: 600;">— Nguồn: ${item.source}</small>
                     </div>
-                `).join('')}
-            </div>
-        `;
+                `;
+            });
+        }
+
+        if (topic.documents && topic.documents.length > 0) {
+            contentHtml += `
+                <h3 style="margin-top: 40px; margin-bottom: 20px;">📄 Xem toàn văn bản</h3>
+                <div class="doc-links">
+                    ${topic.documents.map(doc => `
+                        <div class="doc-link-card" onclick="openLawDocument('${doc.name}', '${doc.path}')">
+                            <div class="doc-info">
+                                <h4>${doc.name}</h4>
+                                <p>Nhấp để xem toàn văn bản gốc (Đã qua xử lý Viewer)</p>
+                            </div>
+                            <span style="font-size: 20px; color: var(--primary);">👁️</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
 
         // Render Related Topics (Connected Wiki)
         if (topic.relatedIds && topic.relatedIds.length > 0) {
@@ -198,12 +269,49 @@ document.addEventListener('DOMContentLoaded', () => {
         const chatMessages = document.getElementById('chatMessages');
         const typingIndicator = document.getElementById('typingIndicator');
 
+        // Load history
+        const savedHistory = localStorage.getItem('wiki_chat_history');
+        let chatHistory = savedHistory ? JSON.parse(savedHistory) : [
+            { role: 'ai', text: 'Chào bạn! Tôi là trợ lý AI chuyên về Luật Thuế HKD 2026. Bạn muốn tôi giải đáp vấn đề gì về chính sách thuế, hóa đơn hay các ưu đãi năm 2026?' }
+        ];
+
+        // Clear existing messages except typing indicator
+        chatMessages.innerHTML = '';
+        
+        const renderHistory = () => {
+            chatMessages.innerHTML = '';
+            chatHistory.forEach(msg => appendMessageDOM(msg.role, msg.text));
+        };
+
+        const appendMessageDOM = (role, text) => {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${role}`;
+            
+            if (role === 'ai') {
+                msgDiv.innerHTML = marked.parse(text);
+            } else {
+                msgDiv.innerText = text;
+            }
+            
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+
+        const saveAndAppendMessage = (role, text) => {
+            chatHistory.push({ role, text });
+            localStorage.setItem('wiki_chat_history', JSON.stringify(chatHistory));
+            appendMessageDOM(role, text);
+        };
+
+        // Render initial history
+        renderHistory();
+
         const sendUserMessage = async () => {
             const query = chatInput.value.trim();
             if (!query) return;
 
-            // Add user message to UI
-            appendMessage('user', query);
+            // Add user message to UI and history
+            saveAndAppendMessage('user', query);
             chatInput.value = '';
             
             // Show typing indicator
@@ -211,7 +319,12 @@ document.addEventListener('DOMContentLoaded', () => {
             chatMessages.scrollTop = chatMessages.scrollHeight;
 
             try {
-                const response = await fetch('/api/chat', {
+                // Determine API endpoint based on environment
+                const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname === '') 
+                    ? 'http://localhost:8082/api/chat' 
+                    : 'https://thue-hkd-backend.vercel.app/api/chat'; // Thay thue-hkd-backend bằng tên project Vercel của bạn
+                
+                const response = await fetch(API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ query: query })
@@ -222,22 +335,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Hide indicator and add AI message
                 typingIndicator.style.display = 'none';
                 if (result.success) {
-                    appendMessage('ai', result.response);
+                    saveAndAppendMessage('ai', result.response);
                 } else {
-                    appendMessage('ai', '⚠️ Có lỗi xảy ra khi kết nối với bộ não AI. Vui lòng thử lại.');
+                    saveAndAppendMessage('ai', '⚠️ Có lỗi xảy ra khi kết nối với bộ não AI. Vui lòng thử lại.');
                 }
             } catch (error) {
                 typingIndicator.style.display = 'none';
-                appendMessage('ai', '❌ Lỗi kết nối server: ' + error.message);
+                saveAndAppendMessage('ai', '❌ Lỗi kết nối server: ' + error.message);
             }
-        };
-
-        const appendMessage = (role, text) => {
-            const msgDiv = document.createElement('div');
-            msgDiv.className = `message ${role}`;
-            msgDiv.innerText = text;
-            chatMessages.appendChild(msgDiv);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
         };
 
         btnSendChat.addEventListener('click', sendUserMessage);
@@ -245,6 +350,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'Enter') sendUserMessage();
         });
     }
+
+    window.setChatInput = (text) => {
+        const chatInput = document.getElementById('chatInput');
+        if (chatInput) {
+            chatInput.value = text;
+            chatInput.focus();
+        }
+    };
 
     renderSidebar();
 });

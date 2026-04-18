@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thư viện Pháp luật Thuế HKD 2026</title>
+    
+    <meta name="description" content="Thư viện văn bản pháp luật về thuế cho Hộ kinh doanh năm 2026. Tra cứu nhanh chóng, chính xác.">
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Thư viện Pháp luật Thuế HKD 2026">
+    <meta property="og:description" content="Tra cứu văn bản pháp luật, chính sách thuế HKD mới nhất 2026.">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+    
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,12 +81,40 @@
         }
 
         .sidebar-title {
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 4px;
+            transition: color 0.2s;
+        }
+
+        .sidebar-title:hover {
+            color: var(--primary);
+        }
+
+        .accordion-content {
+            display: none;
             margin-bottom: 16px;
+        }
+
+        .accordion-content.open {
+            display: block;
+        }
+
+        .chevron {
+            transition: transform 0.2s;
+            font-size: 0.7rem;
+        }
+
+        .sidebar-title.open .chevron {
+            transform: rotate(180deg);
         }
 
         .topic-list {
@@ -396,15 +433,18 @@
     </style>
 </head>
 <body>
-    <header style="background: white; padding: 20px 0; border-bottom: 1px solid #e2e8f0;">
-        <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center;">
-            <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
-                <span style="font-size: 24px;">🏛️</span>
-                <span style="font-weight: 800; font-size: 1.25rem; color: var(--primary-dark);">Thư Viện Pháp Luật HKD</span>
-            </a>
-            <a href="index.html" class="btn btn-secondary" style="font-size: 0.9rem;">Quay lại Máy tính thuế</a>
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">🏛️ Thuế HKD</a>
+            <div class="nav-links">
+                <a href="index.html#calculator">Máy tính thuế</a>
+                <a href="wiki.html">Thư viện</a>
+                <a href="index.html#faq">Hỏi đáp</a>
+                <a href="index.html#guide">Hướng dẫn</a>
+            </div>
         </div>
-    </header>
+    </nav>
 
     <div class="wiki-container">
         <aside class="wiki-sidebar">
@@ -413,7 +453,7 @@
                 <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm thông minh...">
             </div>
             
-            <div class="sidebar-title">Chuyên đề tra cứu</div>
+            <div class="sidebar-title" style="display:none;">Chuyên đề tra cứu</div>
             <ul class="topic-list" id="topicList">
                 <!-- Topics will be rendered by JS -->
             </ul>
@@ -429,6 +469,13 @@
         </main>
     </div>
 
+    <div class="footer-note" style="max-width: 1200px; margin: 40px auto; padding: 0 20px 60px;">
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 20px;">Thực hiện bởi 1 Hộ kinh doanh trên tinh thần chia sẻ. Phiên bản thử nghiệm.</p>
+        <div class="disclaimer">
+            <strong>LƯU Ý QUAN TRỌNG:</strong> Thư viện này tổng hợp các văn bản pháp luật hiện hành và các tài liệu tham khảo. Nội dung có thể có sai sót trong quá trình xử lý hoặc lỗi thời so với các quy định mới nhất. Kết quả và thông tin chỉ mang tính chất tham khảo. Bạn nên liên hệ trực tiếp với Chi cục thuế địa phương để được hướng dẫn chính thức cho trường hợp cụ thể của mình.
+        </div>
+    </div>
+
     <!-- Modal for Legal Document Viewer -->
     <div id="docModal" class="modal">
         <div class="modal-content">
@@ -442,7 +489,7 @@
         </div>
     </div>
 
-    <script src="js/wiki-data.js"></script>
-    <script src="js/wiki.js"></script>
+    <script src="js/wiki-data.js?v=8"></script>
+    <script src="js/wiki.js?v=8"></script>
 </body>
 </html>

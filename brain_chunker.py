@@ -14,20 +14,24 @@ def find_law_title(content, filename):
 
 def split_into_articles(content):
     # Pattern to find "Điều X." or "**Điều X.**"
-    pattern = r'(?m)^(?:\*\*|)?Điều\s+(\d+)\.?(?:\*\*|)?\s+(.*)'
+    # Added flexibility for whitespace and optional colon/dot
+    pattern = r'(?m)^(?:\*\*|)?Điều\s+(\d+)\s*[:.]?\s*(?:\*\*|)?\s*(.*)'
     
     parts = re.split(pattern, content)
-    # re.split with capturing groups returns [preamble, group1, group2, content_after, ...]
     
     articles = []
+    # parts[0] is always the preamble (text before the first "Điều")
     preamble = parts[0].strip()
     if preamble:
         articles.append({"article_id": "0", "title": "Lời nói đầu/Căn cứ", "content": preamble})
     
+    # Each match adds 3 elements: [captured_id, captured_title, text_after_match]
     for i in range(1, len(parts), 3):
+        if i + 2 >= len(parts): break
+        
         art_id = parts[i]
-        art_title = parts[i+1]
-        art_content = parts[i+2].strip() if i+2 < len(parts) else ""
+        art_title = parts[i+1].strip()
+        art_content = parts[i+2].strip()
         
         full_text = f"Điều {art_id}. {art_title}\n\n{art_content}"
         articles.append({"article_id": art_id, "title": art_title, "content": full_text})
