@@ -39,94 +39,13 @@ def load_knowledge():
 KNOWLEDGE_BASE = load_knowledge()
 
 # --- ROUTES ---
-@app.route('/api/chat', methods=['GET'])
-@app.route('/chat', methods=['GET'])
-@app.route('/', methods=['GET'])
-def status():
-    return "Hệ thống AI đã sẵn sàng! (Vui lòng dùng POST để gửi câu hỏi)", 200
-
-# --- RAG ENGINE ---
-def get_relevant_context(query, top_k=15):
-    if not KNOWLEDGE_BASE:
-        return "KHÔNG CÓ DỮ LIỆU."
-
-    context_parts = []
-    scored_chunks = []
-    
-    keywords = re.findall(r'\w+', query.lower())
-    stop_words = {'là', 'của', 'với', 'cho', 'trong', 'được', 'và', 'cái', 'này', 'mình', 'giúp'}
-    query_keywords = [w for w in keywords if w not in stop_words and len(w) > 1]
-
-    for chunk in KNOWLEDGE_BASE:
-        content = chunk.get('content', '')
-        metadata = chunk.get('metadata', '').lower()
-        score = 0
-        content_lower = content.lower()
-        
-        words_count = max(len(content_lower.split()), 1)
-        
-        for kw in query_keywords:
-            if kw in content_lower:
-                tf = content_lower.count(kw) / words_count
-                score += tf * 10
-                
-            if kw in metadata:
-                score += 5
-        
-        if score > 0:
-            scored_chunks.append((score, chunk))
-
-    scored_chunks.sort(key=lambda x: x[0], reverse=True)
-    for score, chunk in scored_chunks[:top_k]:
-        metadata_str = chunk.get('metadata', '')
-        content = chunk.get('content', '')
-        context_parts.append(f"[Tài liệu: {metadata_str}]\n{content}")
-
-    return "\n\n".join(context_parts)
-
-# --- AI API CALL ---
-def call_ai(query, context):
-    if not API_KEY:
-        return False, "Thiếu API Key (FPT_AI_API_KEY hoặc GEMINI_API_KEY)."
-
-    prompt = f"""Bạn là một chuyên gia tư vấn thuế cho Hộ kinh doanh. Bạn trả lời bằng ngôn ngữ tự nhiên, thân thiện như một người đồng nghiệp giải thích cho anh em kinh doanh. Bạn RẤT HIỂU LUẬT và luôn trích dẫn nguồn văn bản nếu có.
-
-    QUAN TRỌNG: 
-    1. Hãy sử dụng những thông tin trong phần [TÀI LIỆU PHÁP LÝ LIÊN QUAN] dưới đây để làm căn cứ trả lời. Nếu tài liệu này KHÔNG LIÊN QUAN đến câu hỏi, hãy bỏ qua nó và trả lời bằng kiến thức chung của bạn (ưu tiên dùng kiến thức về Thuế HKD 2026 của Việt Nam).
-    2. Đừng xưng hô "Chào anh/chị" ở mọi câu trả lời, hãy trả lời thẳng vào vấn đề một cách tự nhiên.
-    3. Giữ câu trả lời ngắn gọn, xuống dòng rõ ràng, bôi đậm ý quan trọng để dễ đọc.
-
-    [TÀI LIỆU PHÁP LÝ LIÊN QUAN]:
-    {context}
-    ---
-    Câu hỏi của người dùng: {query}
-    """
-
-    data = {
-        "model": MODEL,
-        "messages": [
-            {"role": "user", "content": prompt}
-        ],
-        "temperature": 0.3
-    }
-    
-    url = f"{BASE_URL}/chat/completions"
-    req = urllib.request.Request(url, data=json.dumps(data).encode('utf-8'))
-    req.add_header('Content-Type', 'application/json')
-    req.add_header('Authorization', f'Bearer {API_KEY}')
-
-    try:
-        response = urllib.request.urlopen(req)
-        result = json.loads(response.read().decode('utf-8'))
-        return True, result['choices'][0]['message']['content']
-    except Exception as e:
-        return False, str(e)
-
-# --- ROUTES ---
-@app.route('/api/chat', methods=['POST'])
-@app.route('/chat', methods=['POST'])
-@app.route('/', methods=['POST'])
+@app.route('/api/chat', methods=['GET', 'POST'])
+@app.route('/chat', methods=['GET', 'POST'])
+@app.route('/', methods=['GET', 'POST'])
 def chat():
+    if request.method == 'GET':
+        return "Hệ thống AI đã sẵn sàng! (Kết nối thành công)", 200
+        
     try:
         data = request.get_json()
         user_query = data.get('query', '')
