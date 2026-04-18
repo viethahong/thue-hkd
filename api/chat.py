@@ -70,6 +70,8 @@ def call_ai(query, context):
     req = urllib.request.Request(url, data=json.dumps(data).encode('utf-8'))
     req.add_header('Content-Type', 'application/json')
     req.add_header('Authorization', f'Bearer {API_KEY}')
+    req.add_header('api-key', API_KEY) # Thử thêm cả header này cho chắc
+    req.add_header('User-Agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36')
     
     try:
         response = urllib.request.urlopen(req, context=ctx)
