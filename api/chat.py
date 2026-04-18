@@ -117,6 +117,8 @@ def call_ai(query, context):
 
 # --- ROUTES ---
 @app.route('/api/chat', methods=['POST'])
+@app.route('/chat', methods=['POST'])
+@app.route('/', methods=['POST'])
 def chat():
     try:
         data = request.get_json()
