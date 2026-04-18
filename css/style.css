@@ -454,4 +454,18 @@ header p {
     .calculator-wrap {
         padding: 24px;
     }
+    .nav-container {
+        padding: 0 12px;
+    }
+    .nav-links {
+        gap: 12px;
+    }
+    .nav-links a {
+        font-size: 0.8rem;
+    }
+    /* Ẩn bớt các link ít quan trọng trên mobile để tránh tràn */
+    .nav-links a:nth-child(3),
+    .nav-links a:nth-child(4) {
+        display: none;
+    }
 }

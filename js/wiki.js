@@ -25,14 +25,13 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Determine which category should be open based on selection
-        const selectedTopic = currentSelectedId ? WIKI_DATA.find(t => t.id === currentSelectedId) : null;
-        const activeCategory = selectedTopic ? selectedTopic.category : 'general';
+        // Kiểm tra xem có đang tìm kiếm không
+        const isSearching = searchInput.value.trim().length > 0;
 
         const categories = {
-            'general': { title: '📌 Thông tin tổng hợp', items: [], isOpen: activeCategory === 'general' },
-            'reference': { title: '📚 Tài liệu tham khảo', items: [], isOpen: activeCategory === 'reference' },
-            'law': { title: '⚖️ Văn bản pháp lý', items: [], isOpen: activeCategory === 'law' },
+            'general': { title: '📌 Thông tin tổng hợp', items: [], isOpen: isSearching },
+            'reference': { title: '📚 Tài liệu tham khảo', items: [], isOpen: isSearching },
+            'law': { title: '⚖️ Văn bản pháp lý', items: [], isOpen: isSearching },
             'ai': { title: null, items: [], isSpecial: true }
         };
 
@@ -167,11 +166,11 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             contentHtml += `
                 <div class="social-summary">
-                    <h3>💬 Tóm lược (Ngôn ngữ đồng nghiệp)</h3>
+                    <h3>💬 Tóm lược</h3>
                     <p>${topic.summary}</p>
                 </div>
     
-                <h3 style="margin-bottom: 20px;">📜 Trích dẫn luật chính xác</h3>
+                <h3 style="margin-bottom: 20px;">📜 Trích dẫn luật</h3>
             `;
     
             topic.content.forEach(item => {
@@ -186,13 +185,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (topic.documents && topic.documents.length > 0) {
             contentHtml += `
-                <h3 style="margin-top: 40px; margin-bottom: 20px;">📄 Xem toàn văn bản</h3>
+                <h3 style="margin-top: 40px; margin-bottom: 20px;">📄 Xem văn bản</h3>
                 <div class="doc-links">
                     ${topic.documents.map(doc => `
                         <div class="doc-link-card" onclick="openLawDocument('${doc.name}', '${doc.path}')">
                             <div class="doc-info">
                                 <h4>${doc.name}</h4>
-                                <p>Nhấp để xem toàn văn bản gốc (Đã qua xử lý Viewer)</p>
+                                <p>Nhấp để xem toàn văn bản gốc</p>
                             </div>
                             <span style="font-size: 20px; color: var(--primary);">👁️</span>
                         </div>
@@ -207,8 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
             contentHtml += `
                 <div class="related-section">
                     <h3 style="font-size: 1.1rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px;">
-                        <span>🔗</span> Có thể bạn quan tâm (Liên kết tri thức)
-                    </h3>
+                        <span>🔗</span> Có thể bạn quan tâm</h3>
                     <div class="related-grid">
                         ${relatedTopics.map(rel => `
                             <a href="javascript:void(0)" class="related-card" onclick="selectTopic('${rel.id}')">
@@ -319,10 +317,8 @@ document.addEventListener('DOMContentLoaded', () => {
             chatMessages.scrollTop = chatMessages.scrollHeight;
 
             try {
-                // Determine API endpoint based on environment
-                const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname === '') 
-                    ? 'http://localhost:8082/api/chat' 
-                    : 'https://thue-hkd-backend.vercel.app/api/chat'; // Thay thue-hkd-backend bằng tên project Vercel của bạn
+                // 1. Chỉ dùng duy nhất link Vercel để tránh nhầm lẫn
+                const API_URL = 'https://thue-hkd-backend.vercel.app/api/chat';
                 
                 const response = await fetch(API_URL, {
                     method: 'POST',
@@ -331,19 +327,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 const result = await response.json();
-                
-                // Hide indicator and add AI message
                 typingIndicator.style.display = 'none';
+
                 if (result.success) {
                     saveAndAppendMessage('ai', result.response);
                 } else {
-                    saveAndAppendMessage('ai', `⚠️ Lỗi: ${result.response || 'Không thể kết nối với bộ não AI. Vui lòng thử lại.'}`);
+                    // 2. Hiện lỗi chi tiết từ server để chúng ta bắt bệnh
+                    saveAndAppendMessage('ai', `⚠️ Lỗi Server: ${result.response || 'Không có phản hồi'}`);
                 }
             } catch (error) {
                 typingIndicator.style.display = 'none';
-                console.error('AI Error:', error);
-                saveAndAppendMessage('ai', `⚠️ Lỗi kết nối: ${error.message || 'Không thể kết nối với bộ não AI.'}`);
+                // 3. Hiện lỗi kết nối chi tiết (Ví dụ: lỗi mạng, lỗi link...)
+                saveAndAppendMessage('ai', `❌ Lỗi kết nối: ${error.message}. Hãy kiểm tra link Vercel.`);
             }
+
         };
 
         btnSendChat.addEventListener('click', sendUserMessage);
