@@ -35,7 +35,6 @@ def load_knowledge():
 
 KNOWLEDGE_BASE = load_knowledge()
 
-# --- RAG ENGINE ---
 def get_relevant_context(query, top_k=15):
     if not KNOWLEDGE_BASE: return "KHÔNG CÓ DỮ LIỆU."
     context_parts = []
@@ -59,7 +58,6 @@ def get_relevant_context(query, top_k=15):
         context_parts.append(f"[Tài liệu: {chunk.get('metadata', '')}]\n{chunk.get('content', '')}")
     return "\n\n".join(context_parts)
 
-# --- AI API CALL ---
 def call_ai(query, context):
     if not API_KEY: return False, "Thiếu API Key."
     prompt = f"Bạn là chuyên gia tư vấn thuế HKD. Trả lời thân thiện, trích dẫn luật.\n\n[TÀI LIỆU]:\n{context}\n---\nCâu hỏi: {query}"
@@ -74,21 +72,27 @@ def call_ai(query, context):
         return True, result['choices'][0]['message']['content']
     except Exception as e: return False, str(e)
 
-# --- ROUTES ---
-@app.route('/api/chat', methods=['GET', 'POST'])
-@app.route('/chat', methods=['GET', 'POST'])
-@app.route('/', methods=['GET', 'POST'])
-def chat():
+# --- CATCH ALL ROUTE ---
+@app.route('/', defaults={'path': ''}, methods=['GET', 'POST', 'OPTIONS'])
+@app.route('/<path:path>', methods=['GET', 'POST', 'OPTIONS'])
+def catch_all(path):
     if request.method == 'GET':
-        return "Hệ thống AI đã sẵn sàng! (Kết nối thành công)", 200
+        return f"Hệ thống AI đã sẵn sàng! (Path: {path})", 200
+        
+    if request.method == 'OPTIONS':
+        return "", 200
+
     try:
         data = request.get_json()
+        if not data:
+            return jsonify({"success": False, "response": "Không nhận được dữ liệu JSON"}), 400
+            
         user_query = data.get('query', '')
         context = get_relevant_context(user_query)
         success, response_text = call_ai(user_query, context)
         return jsonify({"success": success, "response": response_text}), 200 if success else 500
     except Exception as e:
-        return jsonify({"success": False, "response": str(e)}), 500
+        return jsonify({"success": False, "response": f"Lỗi Server: {str(e)}"}), 500
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8082)
